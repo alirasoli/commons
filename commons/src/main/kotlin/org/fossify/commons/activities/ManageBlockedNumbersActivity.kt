@@ -49,6 +49,10 @@ open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
 
     open fun onExtraBlockedNumberRemove(sectionId: String, entryId: Long) {}
 
+    open fun getAndroidBlockedNumbersTitle(): String = ""
+
+    open fun getAndroidBlockedNumbersDescription(): String = ""
+
     protected fun refreshExtraBlockedNumberSections() {
         extraSections = getExtraBlockedNumberSections()
     }
@@ -136,6 +140,8 @@ open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
                 ManageBlockedNumbersScreen(
                     goBack = ::finish,
                     extraSections = extraSections,
+                    androidSectionTitle = getAndroidBlockedNumbersTitle(),
+                    androidSectionDescription = getAndroidBlockedNumbersDescription(),
                     onExtraBlockedNumberAdd = { sectionId ->
                         openExtraBlockedNumberAddDialog(sectionId)
                     },

@@ -69,6 +69,8 @@ private const val ON_LONG_CLICK_LABEL = "select"
 internal fun ManageBlockedNumbersScreen(
     goBack: () -> Unit,
     extraSections: List<ExtraBlockedNumberSection> = emptyList(),
+    androidSectionTitle: String = "",
+    androidSectionDescription: String = "",
     onExtraBlockedNumberAdd: (String) -> Unit = {},
     onExtraBlockedNumberRemove: (String, Long) -> Unit = { _, _ -> },
     onAdd: () -> Unit,
@@ -210,6 +212,26 @@ internal fun ManageBlockedNumbersScreen(
                     onAdd = { onExtraBlockedNumberAdd(section.id) },
                     onRemove = { entryId -> onExtraBlockedNumberRemove(section.id, entryId) },
                 )
+            }
+            if (androidSectionTitle.isNotBlank()) {
+                item(key = "android-section-header") {
+                    Column(modifier = Modifier.fillMaxWidth().padding(top = SimpleTheme.dimens.padding.medium)) {
+                        Text(
+                            text = androidSectionTitle,
+                            style = SimpleTheme.typography.titleMedium,
+                            color = SimpleTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = SimpleTheme.dimens.padding.large)
+                        )
+                        if (androidSectionDescription.isNotBlank()) {
+                            Text(
+                                text = androidSectionDescription,
+                                style = SimpleTheme.typography.bodySmall,
+                                color = SimpleTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(horizontal = SimpleTheme.dimens.padding.large, vertical = SimpleTheme.dimens.padding.small)
+                            )
+                        }
+                    }
+                }
             }
             when {
                 !hasGivenPermissionToBlock -> {
