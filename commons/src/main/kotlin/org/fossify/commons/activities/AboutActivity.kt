@@ -29,7 +29,6 @@ import org.fossify.commons.compose.screens.SocialSection
 import org.fossify.commons.compose.theme.AppThemeSurface
 import org.fossify.commons.dialogs.ConfirmationAdvancedAlertDialog
 import org.fossify.commons.extensions.baseConfig
-import org.fossify.commons.extensions.getStoreUrl
 import org.fossify.commons.extensions.launchAppRatingPage
 import org.fossify.commons.extensions.launchMoreAppsFromUsIntent
 import org.fossify.commons.extensions.launchViewIntent
