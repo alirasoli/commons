@@ -250,9 +250,7 @@ private fun AboutScreenPreview() {
             },
             socialSection = {
                 SocialSection(
-                    onGithubClick = {},
-                    onRedditClick = {},
-                    onTelegramClick = {}
+                    onGithubClick = {}
                 )
             }
         ) {
