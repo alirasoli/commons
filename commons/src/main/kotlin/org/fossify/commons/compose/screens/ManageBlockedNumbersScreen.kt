@@ -655,7 +655,9 @@ private fun LazyListScope.extraBlockedNumberSection(
                 headlineContent = { Text(text = entry.title) },
                 supportingContent = {
                     Column {
-                        Text(text = entry.number)
+                        if (entry.number.isNotBlank()) {
+                            Text(text = entry.number)
+                        }
                         Text(
                             text = entry.supportingText,
                             style = SimpleTheme.typography.bodySmall,
