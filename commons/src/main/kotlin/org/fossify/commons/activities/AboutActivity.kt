@@ -228,10 +228,7 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun onInviteClick() {
-        val storeUrl = when {
-            resources.getBoolean(R.bool.is_google_play_build) -> getStoreUrl()
-            else -> getGithubUrl()
-        }
+        val storeUrl = getGithubUrl()
 
         val text = String.format(getString(R.string.share_text), appName, storeUrl)
         Intent().apply {

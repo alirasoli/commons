@@ -40,7 +40,7 @@ fun DonationScreen(
     openWebsite: (String) -> Unit,
     copyToClipboard: (String) -> Unit,
 ) {
-    SimpleColumnScaffold(title = stringResource(id = R.string.donate_to_fossify), goBack = goBack) {
+    SimpleColumnScaffold(title = stringResource(id = R.string.donate), goBack = goBack) {
         DonationCryptos(
             options = cryptoAddresses,
             copyToClipboard = copyToClipboard,
