@@ -254,7 +254,6 @@
         <item>@string/saturday_short</item>
         <item>@string/sunday_short</item>
     </array>
-    <string name="source">Source</string>
     <string name="gram_ton">Gram (TON)</string>
     <string name="usdt_trc20">USDT (TRC20)</string>
     <string name="usdt_bsc">USDT (BSC)</string>
