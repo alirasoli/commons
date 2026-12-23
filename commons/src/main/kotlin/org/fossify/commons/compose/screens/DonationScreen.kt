@@ -41,17 +41,17 @@ fun DonationScreen(
     copyToClipboard: (String) -> Unit,
 ) {
     SimpleColumnScaffold(title = stringResource(id = R.string.donate_to_fossify), goBack = goBack) {
-        DonationPlatforms(
-            options = donationOptions,
+        DonationCryptos(
+            options = cryptoAddresses,
             copyToClipboard = copyToClipboard,
-            openWebsite = openWebsite
         )
 
         SettingsHorizontalDivider()
 
-        DonationCryptos(
-            options = cryptoAddresses,
+        DonationPlatforms(
+            options = donationOptions,
             copyToClipboard = copyToClipboard,
+            openWebsite = openWebsite
         )
     }
 }

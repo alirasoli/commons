@@ -30,10 +30,8 @@ import org.fossify.commons.compose.theme.AppThemeSurface
 import org.fossify.commons.dialogs.ConfirmationAdvancedAlertDialog
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.getStoreUrl
-import org.fossify.commons.extensions.isThankYouInstalled
 import org.fossify.commons.extensions.launchAppRatingPage
 import org.fossify.commons.extensions.launchMoreAppsFromUsIntent
-import org.fossify.commons.extensions.launchPurchaseThankYouIntent
 import org.fossify.commons.extensions.launchViewIntent
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
@@ -69,7 +67,7 @@ class AboutActivity : BaseComposeActivity() {
                 val showGoogleRelations =
                     remember { resources.getBoolean(R.bool.is_google_play_build) }
                 val showGithubRelations = showGithubRelations()
-                val showDonationLinks = remember { !isThankYouInstalled() || !showGoogleRelations }
+                val showDonationLinks = true
                 val onEmailClickAlertDialogState = getOnEmailClickAlertDialogState()
                 AboutScreen(
                     goBack = ::finish,
@@ -100,9 +98,7 @@ class AboutActivity : BaseComposeActivity() {
                     },
                     socialSection = {
                         SocialSection(
-                            onGithubClick = ::onGithubClick,
-                            onRedditClick = ::onRedditClick,
-                            onTelegramClick = ::onTelegramClick
+                            onGithubClick = ::onGithubClick
                         )
                     }
                 ) {
@@ -122,7 +118,7 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun getGithubUrl(): String {
-        return "https://github.com/FossifyOrg/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
+        return "https://github.com/alirasoli/Messages"
     }
 
     @Composable
@@ -201,11 +197,7 @@ class AboutActivity : BaseComposeActivity() {
         val separator = "------------------------------"
         val body = "$appVersion$newline$deviceOS$newline$separator$newline$newline"
 
-        val address = if (packageName.startsWith("org.fossify")) {
-            getString(R.string.my_email)
-        } else {
-            getString(R.string.my_fake_email)
-        }
+        val address = "alirasooli.dev@gmail.com"
 
         val selectorIntent = Intent(ACTION_SENDTO)
             .setData("mailto:$address".toUri())
@@ -258,24 +250,11 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun onDonateClick() {
-        if (resources.getBoolean(R.bool.is_google_play_build)) {
-            launchPurchaseThankYouIntent()
-        } else {
-            startActivity(Intent(applicationContext, DonationActivity::class.java))
-        }
+        startActivity(Intent(applicationContext, DonationActivity::class.java))
     }
 
     private fun onGithubClick() {
-        launchViewIntent("https://github.com/FossifyOrg")
-    }
-
-    private fun onRedditClick() {
-        launchViewIntent("https://www.reddit.com/r/Fossify")
-    }
-
-
-    private fun onTelegramClick() {
-        launchViewIntent("https://t.me/Fossify")
+        launchViewIntent("https://github.com/alirasoli/Messages")
     }
 
     private fun onPrivacyPolicyClick() {

@@ -38,56 +38,37 @@ class DonationActivity : BaseComposeActivity() {
 internal val FossifyDonationPlatforms = listOf(
     Donation.Platform(
         fee = 0,
-        link = "https://github.com/sponsors/FossifyOrg",
-        nameRes = R.string.github_sponsors,
-        iconRes = R.drawable.ic_github_tinted_vector
-    ),
-    Donation.Platform(
-        fee = 0,
-        link = "https://liberapay.com/naveensingh",
-        nameRes = R.string.liberapay,
-        iconRes = R.drawable.ic_liberapay_vector
-    ),
-    Donation.Platform(
-        fee = 10,
-        link = "https://opencollective.com/fossify/donate?interval=month&amount=20",
-        nameRes = R.string.opencollective,
-        iconRes = R.drawable.ic_open_collective_vector
-    ),
-    Donation.Platform(
-        fee = 10,
-        link = "https://www.patreon.com/naveen3singh",
-        nameRes = R.string.patreon,
-        iconRes = R.drawable.ic_patreon_vector
-    ),
-    Donation.Platform(
-        fee = 5,
-        link = "https://paypal.me/naveen3singh",
-        nameRes = R.string.paypal,
-        iconRes = R.drawable.ic_paypal_vector
+        link = "https://coffeete.ir/alirasoli?coffee=1&amount=500000",
+        nameRes = R.string.coffeete,
+        iconRes = R.drawable.ic_heart_vector
     ),
 )
 
 @Suppress("SpellCheckingInspection")
 internal val FossifyCryptoAddresses = listOf(
     Donation.Crypto(
-        address = "bc1qn5h97qdqsazpzvxm7gryke6vmrcx85t7neqp95",
+        address = "bc1qvz0e7tc42acl6cah82tf7s09g85zxxkj22s2vu",
         iconRes = R.drawable.ic_bitcoin_vector,
         nameRes = R.string.bitcoin_btc
     ),
     Donation.Crypto(
-        address = "0x9354fC372BC3BdA58766a8a9Fabadf77A76CdE01",
+        address = "0x529512092AFB8c3D0099aDbC2F9D1BF2E7EF3574",
         iconRes = R.drawable.ic_ethereum_vector,
         nameRes = R.string.ethereum_eth
     ),
     Donation.Crypto(
-        address = "48FkVUcJ7AGeBMR4SC4J7QU5nAt6YNwKZWz6sGDT1s5haEY7reZtJr5CniXLaQzTzGAuZNoc83BQAcETHw1d3Lkn8AAf1XF",
-        iconRes = R.drawable.ic_monero_vector,
-        nameRes = R.string.monero_xmr
+        address = "UQCNb5L_m0gRfT5ELpc3vDzbJBXSoejFVV3UVBwhoMZQczse",
+        iconRes = R.drawable.ic_telegram_vector,
+        nameRes = R.string.gram_ton
     ),
     Donation.Crypto(
-        address = "TGi4VpD1D9A9ZvyP9d3aVowwzMSvev2hub",
-        iconRes = R.drawable.ic_tron_vector,
-        nameRes = R.string.tron_trx
-    )
+        address = "TFPFioHhjiX1Cw9dLLiDhSQpcvc2xygJFj",
+        iconRes = R.drawable.ic_dollar_vector,
+        nameRes = R.string.usdt_trc20
+    ),
+    Donation.Crypto(
+        address = "0x529512092AFB8c3D0099aDbC2F9D1BF2E7EF3574",
+        iconRes = R.drawable.ic_dollar_vector,
+        nameRes = R.string.usdt_bsc
+    ),
 )

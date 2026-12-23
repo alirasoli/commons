@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.*
@@ -36,7 +37,10 @@ import org.fossify.commons.models.BlockedNumber
 import java.io.FileOutputStream
 import java.io.OutputStream
 
-class ManageBlockedNumbersActivity : BaseSimpleActivity() {
+open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
+
+    /** Optional app-specific content rendered above the Android block list on the same page. */
+    open fun extraBlockedNumbersContent(): (LazyListScope.() -> Unit)? = null
 
     private val config by lazy { baseConfig }
 
@@ -114,6 +118,7 @@ class ManageBlockedNumbersActivity : BaseSimpleActivity() {
 
                 ManageBlockedNumbersScreen(
                     goBack = ::finish,
+                    extraContent = extraBlockedNumbersContent(),
                     onAdd = {
                         clickedBlockedNumber = null
                         addBlockedNumberDialogState.show()

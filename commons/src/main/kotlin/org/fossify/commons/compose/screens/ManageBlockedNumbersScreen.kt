@@ -67,6 +67,7 @@ private const val ON_LONG_CLICK_LABEL = "select"
 @Composable
 internal fun ManageBlockedNumbersScreen(
     goBack: () -> Unit,
+    extraContent: (LazyListScope.() -> Unit)? = null,
     onAdd: () -> Unit,
     onImportBlockedNumbers: () -> Unit,
     onExportBlockedNumbers: () -> Unit,
@@ -200,6 +201,7 @@ internal fun ManageBlockedNumbersScreen(
             verticalArrangement = Arrangement.spacedBy(SimpleTheme.dimens.padding.extraSmall),
             contentPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding())
         ) {
+            extraContent?.invoke(this)
             when {
                 !hasGivenPermissionToBlock -> {
                     noPermissionToBlock(setAsDefault = setAsDefault)

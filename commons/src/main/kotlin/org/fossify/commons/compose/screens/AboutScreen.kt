@@ -176,8 +176,6 @@ internal fun AboutSection(
 @Composable
 internal fun SocialSection(
     onGithubClick: () -> Unit,
-    onRedditClick: () -> Unit,
-    onTelegramClick: () -> Unit,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -187,19 +185,9 @@ internal fun SocialSection(
     }) {
         SocialText(
             click = onGithubClick,
-            text = stringResource(id = R.string.github),
+            text = stringResource(id = R.string.source),
             icon = R.drawable.ic_github_vector,
             tint = SimpleTheme.colorScheme.onSurface
-        )
-        SocialText(
-            click = onRedditClick,
-            text = stringResource(id = R.string.reddit),
-            icon = R.drawable.ic_reddit_vector,
-        )
-        SocialText(
-            click = onTelegramClick,
-            text = stringResource(id = R.string.telegram),
-            icon = R.drawable.ic_telegram_vector,
         )
         SettingsHorizontalDivider()
     }

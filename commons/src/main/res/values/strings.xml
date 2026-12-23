@@ -967,7 +967,7 @@
     </string>
 
     <!-- Donations -->
-    <string name="donate_to_fossify">Donate to Fossify</string>
+    <string name="donate_to_fossify">Donate</string>
     <string name="platforms">Platforms</string>
     <string name="little_to_no_fee">Little to no fee</string>
     <string name="fee_up_to_pct">Up to %1$d%% fee</string>
