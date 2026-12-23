@@ -57,6 +57,7 @@ import org.fossify.commons.compose.theme.model.Theme
 import org.fossify.commons.extensions.darkenColor
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.models.BlockedNumber
+import org.fossify.commons.models.ExtraBlockedNumberSection
 
 private const val CLICK_RESET_TIME = 250L
 private const val RESET_IMMEDIATELY = 1L
@@ -67,7 +68,9 @@ private const val ON_LONG_CLICK_LABEL = "select"
 @Composable
 internal fun ManageBlockedNumbersScreen(
     goBack: () -> Unit,
-    extraContent: (LazyListScope.() -> Unit)? = null,
+    extraSections: List<ExtraBlockedNumberSection> = emptyList(),
+    onExtraBlockedNumberAdd: (String) -> Unit = {},
+    onExtraBlockedNumberRemove: (String, Long) -> Unit = { _, _ -> },
     onAdd: () -> Unit,
     onImportBlockedNumbers: () -> Unit,
     onExportBlockedNumbers: () -> Unit,
@@ -201,7 +204,13 @@ internal fun ManageBlockedNumbersScreen(
             verticalArrangement = Arrangement.spacedBy(SimpleTheme.dimens.padding.extraSmall),
             contentPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding())
         ) {
-            extraContent?.invoke(this)
+            extraSections.forEach { section ->
+                extraBlockedNumberSection(
+                    section = section,
+                    onAdd = { onExtraBlockedNumberAdd(section.id) },
+                    onRemove = { entryId -> onExtraBlockedNumberRemove(section.id, entryId) },
+                )
+            }
             when {
                 !hasGivenPermissionToBlock -> {
                     noPermissionToBlock(setAsDefault = setAsDefault)
@@ -585,6 +594,88 @@ private fun NonActionModeToolbar(
             ActionMenu(items = actionMenus, numIcons = 2, isMenuVisible = isMenuVisible, onMenuToggle = { isMenuVisible = it }, iconsColor = scrolledColor)
         }
     )
+}
+
+private fun LazyListScope.extraBlockedNumberSection(
+    section: ExtraBlockedNumberSection,
+    onAdd: () -> Unit,
+    onRemove: (Long) -> Unit,
+) {
+    item(key = "extra-section-${section.id}-header") {
+        Column(modifier = Modifier.fillMaxWidth().padding(top = SimpleTheme.dimens.padding.medium)) {
+            Text(
+                text = section.title,
+                style = SimpleTheme.typography.titleMedium,
+                color = SimpleTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = SimpleTheme.dimens.padding.large)
+            )
+            Text(
+                text = section.description,
+                style = SimpleTheme.typography.bodySmall,
+                color = SimpleTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                modifier = Modifier.padding(horizontal = SimpleTheme.dimens.padding.large, vertical = SimpleTheme.dimens.padding.small)
+            )
+        }
+    }
+    if (section.entries.isEmpty()) {
+        item(key = "extra-section-${section.id}-empty") {
+            Text(
+                text = section.emptyText,
+                style = TextStyle(fontStyle = FontStyle.Italic, color = SimpleTheme.colorScheme.onSurface.copy(alpha = 0.7f)),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = SimpleTheme.dimens.padding.large, vertical = SimpleTheme.dimens.padding.small)
+            )
+        }
+    } else {
+        itemsIndexed(section.entries, key = { _, entry -> "extra-${section.id}-${entry.id}" }) { _, entry ->
+            var isMenuVisible by remember { mutableStateOf(false) }
+            ListItem(
+                modifier = Modifier.fillMaxWidth(),
+                headlineContent = { Text(text = entry.title) },
+                supportingContent = {
+                    Column {
+                        Text(text = entry.number)
+                        Text(
+                            text = entry.supportingText,
+                            style = SimpleTheme.typography.bodySmall,
+                            color = SimpleTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                        )
+                    }
+                },
+                trailingContent = {
+                    Box {
+                        IconButton(onClick = { isMenuVisible = true }) {
+                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(id = R.string.more_options), tint = iconsColor)
+                        }
+                        DropdownMenu(expanded = isMenuVisible, onDismissRequest = { isMenuVisible = false }) {
+                            SimpleDropDownMenuItem(onClick = {
+                                isMenuVisible = false
+                                onRemove(entry.id)
+                            }, text = {
+                                Text(
+                                    text = stringResource(id = R.string.unblock),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Normal
+                                )
+                            })
+                        }
+                    }
+                }
+            )
+        }
+    }
+    if (section.addLabel != null) {
+        item(key = "extra-section-${section.id}-add") {
+            Box(modifier = Modifier.fillMaxWidth().padding(vertical = SimpleTheme.dimens.padding.small), contentAlignment = Alignment.Center) {
+                OutlinedButton(onClick = onAdd) {
+                    Text(text = section.addLabel)
+                }
+            }
+        }
+    }
+    item(key = "extra-section-${section.id}-divider") {
+        SettingsHorizontalDivider(modifier = Modifier.padding(top = SimpleTheme.dimens.padding.small))
+    }
 }
 
 private fun LazyListScope.emptyBlockedNumbers(

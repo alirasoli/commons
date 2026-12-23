@@ -7,7 +7,9 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.*
@@ -34,13 +36,27 @@ import org.fossify.commons.dialogs.ExportBlockedNumbersDialog
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.BlockedNumber
+import org.fossify.commons.models.ExtraBlockedNumberSection
 import java.io.FileOutputStream
 import java.io.OutputStream
 
 open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
 
-    /** Optional app-specific content rendered above the Android block list on the same page. */
-    open fun extraBlockedNumbersContent(): (LazyListScope.() -> Unit)? = null
+    private var extraSections by mutableStateOf<List<ExtraBlockedNumberSection>>(emptyList())
+
+    /** Optional app-specific sections rendered above the Android block list on the same page. */
+    open fun getExtraBlockedNumberSections(): List<ExtraBlockedNumberSection> = emptyList()
+
+    open fun onExtraBlockedNumberRemove(sectionId: String, entryId: Long) {}
+
+    protected fun refreshExtraBlockedNumberSections() {
+        extraSections = getExtraBlockedNumberSections()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshExtraBlockedNumberSections()
+    }
 
     private val config by lazy { baseConfig }
 
@@ -79,6 +95,7 @@ open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdgeSimple()
+        refreshExtraBlockedNumberSections()
         setContent {
             val context = LocalContext.current
             val blockedNumbers by manageBlockedNumbersViewModel.blockedNumbers.collectAsStateWithLifecycle()
@@ -118,7 +135,13 @@ open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
 
                 ManageBlockedNumbersScreen(
                     goBack = ::finish,
-                    extraContent = extraBlockedNumbersContent(),
+                    extraSections = extraSections,
+                    onExtraBlockedNumberAdd = { sectionId ->
+                        openExtraBlockedNumberAddDialog(sectionId)
+                    },
+                    onExtraBlockedNumberRemove = { sectionId, entryId ->
+                        onExtraBlockedNumberRemove(sectionId, entryId)
+                    },
                     onAdd = {
                         clickedBlockedNumber = null
                         addBlockedNumberDialogState.show()
@@ -154,6 +177,8 @@ open class ManageBlockedNumbersActivity : BaseSimpleActivity() {
             }
         }
     }
+
+    protected open fun openExtraBlockedNumberAddDialog(sectionId: String) {}
 
     private fun deleteBlockedNumbers(
         blockedNumbers: ImmutableList<BlockedNumber>?,
